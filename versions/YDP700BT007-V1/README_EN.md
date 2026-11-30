@@ -12,6 +12,8 @@
   <img alt="Touch: GT1151QM" src="https://img.shields.io/badge/Touch-GT1151QM-F39C12?style=flat-square" />
 </p>
 
+<p align="center"><img alt="OSPTEK 7&quot; 1024×600 TFT module product image" src="./images/%E6%9C%AA%E6%A0%87%E9%A2%98-1.png" width="640" /></p>
+
 ## Contents
 
 - [Specifications](#specifications)

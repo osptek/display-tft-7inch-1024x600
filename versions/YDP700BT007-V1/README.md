@@ -12,6 +12,8 @@
   <img alt="Touch: GT1151QM" src="https://img.shields.io/badge/Touch-GT1151QM-F39C12?style=flat-square" />
 </p>
 
+<p align="center"><img alt="OSPTEK 7 寸 1024×600 TFT 模组宣传图" src="./images/%E6%9C%AA%E6%A0%87%E9%A2%98-1.png" width="640" /></p>
+
 ## 目录
 
 - [规格参数](#规格参数)

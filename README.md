@@ -47,6 +47,8 @@
 <table>
   <tr>
     <td align="center" width="50%">
+      <a href="./versions/YDP700BT007-V1/"><img alt="YDP700BT007-V1" src="./versions/YDP700BT007-V1/images/%E6%9C%AA%E6%A0%87%E9%A2%98-1.png" width="400" /></a>
+      <br>
       <b>YDP700BT007-V1</b>
       <br>
       <sub>JD9165BA · MIPI · 触摸 GT1151QM · <a href="./versions/YDP700BT007-V1/">完整资料 →</a></sub>
