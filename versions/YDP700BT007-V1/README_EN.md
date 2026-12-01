@@ -47,6 +47,7 @@
 | Datasheet | [`GT1151QM Datasheet_V0.1.pdf`](./datasheets/GT1151QM%C2%A0Datasheet_V0.1.pdf) |
 | Datasheet | [`YDP700BT007-V1.pdf`](./datasheets/YDP700BT007-V1.pdf) |
 | CAD file | [`YDP700BT007-V1.dwg`](./cad/YDP700BT007-V1.dwg) |
+| Adapter materials | [`7寸横屏转接板V1.0.pdf`](./adapter/7%E5%AF%B8%E6%A8%AA%E5%B1%8F%E8%BD%AC%E6%8E%A5%E6%9D%BFV1.0.pdf) |
 
 ## Repository layout
 
@@ -59,7 +60,8 @@ display-tft-7inch-1024x600/ # repo root (nav: ../../README_EN.md; sample project
         ├── osptek.yml
         ├── images/
         ├── datasheets/       # product datasheet + driver/touch IC datasheets
-        └── cad/              # outline/cover CAD
+        ├── cad/              # outline/cover CAD
+        └── adapter/          # adapter board materials + photos
 ```
 
 ## Buy

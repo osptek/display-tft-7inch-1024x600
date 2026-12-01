@@ -47,6 +47,7 @@
 | 规格文档 | [`GT1151QM Datasheet_V0.1.pdf`](./datasheets/GT1151QM%C2%A0Datasheet_V0.1.pdf) |
 | 规格文档 | [`YDP700BT007-V1.pdf`](./datasheets/YDP700BT007-V1.pdf) |
 | CAD 图纸 | [`YDP700BT007-V1.dwg`](./cad/YDP700BT007-V1.dwg) |
+| 转接板资料 | [`7寸横屏转接板V1.0.pdf`](./adapter/7%E5%AF%B8%E6%A8%AA%E5%B1%8F%E8%BD%AC%E6%8E%A5%E6%9D%BFV1.0.pdf) |
 
 ## 仓库结构
 
@@ -59,7 +60,8 @@ display-tft-7inch-1024x600/ # 仓库根（导航见 ../../README.md，示例工�
         ├── osptek.yml
         ├── images/
         ├── datasheets/       # 产品规格书 + 驱动/触摸 IC 数据手册
-        └── cad/              # 外形/盖板 CAD
+        ├── cad/              # 外形/盖板 CAD
+        └── adapter/          # 转接板资料 + 转接板图片
 ```
 
 ## 购买链接
