@@ -1,0 +1,242 @@
+#include <dt-bindings/display/drm_mipi_dsi.h>
+#include <dt-bindings/input/rk-input.h>
+#include <dt-bindings/suspend/rockchip-rk3506.h>
+
+/ {
+	vcc_mipi_pwren: vcc-mipi_pwren-regulator {
+		compatible = "regulator-fixed";
+		regulator-boot-on;
+		regulator-always-on;
+		regulator-name = "vcc_mipi_pwren";
+		enable-active-high;
+		gpio = <&gpio1 RK_PB0 GPIO_ACTIVE_HIGH>;
+		pinctrl-name = "default";
+		pinctrl-0 = <&mipi_pwren_gpio>;
+	};
+};
+
+&dsi {
+	status = "okay";
+	//rockchip,lane-rate = <1000>;
+	dsi_panel: panel@0 {
+		status = "okay";
+		compatible = "simple-panel-dsi";
+		reg = <0>;
+		backlight = <&backlight>;
+		// power-supply = <&vcc3v3_lcd_n>;
+		// reset-gpio = <&gpio1 RK_PB0 GPIO_ACTIVE_LOW>;
+		reset-delay-ms = <10>;
+		enable-delay-ms = <10>;
+		prepare-delay-ms = <10>;
+		unprepare-delay-ms = <10>;
+		disable-delay-ms = <60>;
+		//width-mm = <68>;
+		//height-mm = <121>;
+		dsi,flags = <(MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
+				  MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_NO_EOT_PACKET)>;
+		dsi,format = <MIPI_DSI_FMT_RGB888>;
+		dsi,lanes  = <2>;
+
+                // 7-inch JD9165 (1024x600)
+		panel-init-sequence = [
+			//-------------------- panel pad mapping control --------------------//
+			15 00 02 30 00
+			39 00 05 F7 49 61 02 00
+			15 00 02 30 01
+			15 00 02 04 0C
+			15 00 02 05 08
+			15 00 02 0B 13
+			15 00 02 0B 11
+			15 00 02 1F 05
+
+			15 00 02 23 38
+			15 00 02 28 18
+			15 00 02 29 29
+			15 00 02 2A 01
+			15 00 02 2B 29
+			15 00 02 2C 01
+			15 00 02 30 02
+			15 00 02 00 05
+			15 00 02 01 22
+			15 00 02 02 08
+			15 00 02 03 12
+			15 00 02 04 16
+			15 00 02 05 64
+			15 00 02 06 00
+			15 00 02 07 00
+			15 00 02 08 78
+			15 00 02 09 00
+			15 00 02 0A 04
+			39 00 0C 0B 16 17 0B 0D 0D 0D 11 10 07 07 09
+			39 00 0C 0C 09 1E 1E 1C 1C 0D 0D 0D 0D 0D 0D
+			39 00 0C 0D 0A 05 0B 0D 0D 0D 11 10 06 06 08
+			39 00 0C 0E 08 1F 1F 1D 1D 0D 0D 0D 0D 0D 0D
+			39 00 0C 0F 0A 05 0D 0B 0D 0D 11 10 1D 1D 1F
+			39 00 0C 10 1F 08 08 06 06 0D 0D 0D 0D 0D 0D
+			39 00 0C 11 16 17 0D 0B 0D 0D 11 10 1C 1C 1E
+			39 00 0C 12 1E 09 09 07 07 0D 0D 0D 0D 0D 0D
+			39 00 05 13 00 00 00 00
+			39 00 05 14 00 00 41 41
+			39 00 05 15 00 00 00 00
+			15 00 02 17 00
+			15 00 02 18 85
+			39 00 03 19 06 09
+			39 00 03 1A 05 08
+			39 00 03 1B 0A 04
+			15 00 02 26 00
+			15 00 02 27 00
+
+			15 00 02 30 06
+			39 00 0F 12 3F 26 27 35 2D 34 3F 3F 3F 35 2A 20 16 08
+			39 00 0F 13 3F 26 28 35 27 29 29 2F 35 2F 26 20 16 08
+
+			15 00 02 30 0A
+			15 00 02 02 4F
+			15 00 02 0B 40
+
+			15 00 02 30 0D
+			15 00 02 0D 04
+			15 00 02 10 0C
+			15 00 02 11 0C
+			15 00 02 12 0C
+			15 00 02 13 0C
+
+			15 00 02 30 00
+
+			// 标准 DCS 命令：退出睡眠 / 开显示
+			05 ff 01 11
+			05 14 01 29
+		];
+
+		panel-exit-sequence = [
+			05 78 01 28
+			05 00 01 10
+		];
+
+		disp_timings0: display-timings {
+			native-mode = <&dsi_timing0>;
+			dsi_timing0: timing0 {
+				clock-frequency = <50000000>;//60fps
+
+				hactive = <1024>;
+				vactive = <600>;
+
+				vsync-len = <2>;
+				vback-porch = <12>;
+				vfront-porch = <20>;
+
+				hsync-len = <20>;
+				hback-porch = <136>;
+				hfront-porch = <160>;
+
+				vsync-active = <0>;
+				hsync-active = <0>;
+				de-active = <0>;
+				pixelclk-active = <0>;
+			};
+		};
+
+		ports {
+			#address-cells = <1>;
+			#size-cells = <0>;
+
+			port@0 {
+				reg = <0>;
+				panel_in_dsi: endpoint {
+					remote-endpoint = <&dsi_out_panel>;
+					status = "okay";
+				};
+			};
+		};
+	};
+
+	ports {
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		port@1 {
+			reg = <1>;
+			dsi_out_panel: endpoint {
+				remote-endpoint = <&panel_in_dsi>;
+			};
+		};
+	};
+};
+
+&display_subsystem {
+	status = "okay";
+	logo-memory-region = <&drm_logo>;
+};
+
+&vop {
+	status = "okay";
+};
+
+&dsi_in_vop {
+	status = "okay";
+};
+
+&rgb_in_vop {
+	status = "disabled";
+};
+
+&route_dsi {
+	status = "okay";
+	//logo,rotate = <3>;
+};
+
+&route_rgb {
+	status = "disabled";
+};
+
+&dsi_dphy {
+	status = "okay";
+};
+
+&backlight {
+	compatible = "pwm-backlight";
+	pwms = <&pwm0_4ch_2 0 10000 0>;
+	status = "okay";
+};
+
+// TOUCH
+&i2c2 {
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <&rm_io4_i2c2_scl &rm_io5_i2c2_sda>;
+
+        gt1151: gt1151@14 {
+		status = "okay";
+		compatible = "goodix,gt1151";
+		reg = <0x14>;/* 或 0x5d，以实际硬件电平为准 */
+		pinctrl-names = "default";
+		pinctrl-0 = <&tp_int_gpio>;
+
+		/* 若原理图不是 gpio1，请修改此处组号 */
+		interrupt-parent = <&gpio1>;
+		interrupts = <RK_PC2 IRQ_TYPE_EDGE_FALLING>;
+
+		touchscreen-size-x = <1024>;
+		touchscreen-size-y = <600>;
+
+		/* 坐标翻转/镜像（按需开启） */
+		// touchscreen-inverted-x;
+		// touchscreen-inverted-y;
+		// touchscreen-swapped-x-y;
+	};
+};
+
+&pinctrl {
+        touch {
+		tp_int_gpio: tp_int_gpio {
+			/* 若原理图不是 gpio1，请修改此处组号 */
+			rockchip,pins = <1 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+	
+	mipi_lcd{
+		mipi_pwren_gpio: mipi_pwren_gpio {
+			rockchip,pins = <1 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+};
